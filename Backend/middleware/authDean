@@ -1,0 +1,22 @@
+const jwt = require("jsonwebtoken");
+
+// dean authentication middleware
+const authDean = async (req, res, next) => {
+  try {
+    const { detoken } = req.headers;
+    if (!detoken) {
+      return res.json({
+        success: false,
+        message: "Not Authorized Login Again",
+      });
+    }
+    const token_decode = jwt.verify(detoken, process.env.JWT_SECRET);
+    req.deanId = token_decode.id;
+    next();
+  } catch (error) {
+    console.log(error);
+    res.json({ success: false, message: error.message });
+  }
+};
+
+module.exports = authDean;
